@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>EN → FR Translator</title>
+</head>
+<body>
+  <h1>EN → FR Translator</h1>
+  <input id="text" placeholder="Type English here..." style="width: 320px;">
+  <button id="go">Translate</button>
+  <pre id="out"></pre>
+
+  <!-- env.js will be generated at build time by Vercel -->
+  <script src="/env.js"></script>
+
+  <script>
+    // Use injected API_URL from env.js, or fall back to localhost
+    const API = (window.__ENV && window.__ENV.API_URL) || "http://127.0.0.1:8000";
+
+    document.getElementById("go").addEventListener("click", async () => {
+      const text = document.getElementById("text").value || "I am dead";
+      try {
+        const res = await fetch(`${API}/translate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text })
+        });
+        const data = await res.json();
+        document.getElementById("out").textContent = JSON.stringify(data, null, 2);
+      } catch (e) {
+        document.getElementById("out").textContent = "Error: " + e;
+      }
+    });
+  </script>
+</body>
+</html>

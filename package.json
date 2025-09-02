@@ -1,0 +1,8 @@
+{
+  "name": "translator-frontend",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node scripts/generate-env.js"
+  },
+  "devDependencies": {}
+}
